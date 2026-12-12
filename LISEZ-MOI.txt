@@ -1,0 +1,23 @@
+SITE LE SSERAFIM
+================
+
+Pour l'ouvrir :
+  1. Dans VS Code : Fichier > Ouvrir le dossier... > choisis ce dossier (site-lesserafim).
+  2. Clic droit sur index.html > "Open with Live Server".
+
+Les pages :
+  index.html           l'entrée (titre, particules, bouton « Entrer »)
+  accueil.html         le choix du membre
+  slides.html          les slides des 5 membres, avec le bouton « Veux-tu en savoir davantage ? »
+  fiche-<membre>.html  la fiche de chaque membre (sakura, chaewon, yunjin, kazuha, eunchae)
+
+Comment sont faites les fiches :
+  Les 5 pages fiche-<membre>.html sont des coquilles vides. Elles sont construites par
+  js/fiche.js (la mise en page, commune à tous) à partir de js/fiches/<membre>.js (les textes
+  et les photos de chaque membre).
+  - Corriger un texte ou ajouter une photo : modifie js/fiches/<membre>.js.
+  - Changer la mise en page de toutes les fiches : modifie js/fiche.js (et css/fiche.css).
+  - Ajouter une photo : mets-la dans images/<membre>/ puis ajoute une ligne dans la galerie.
+  - Un modèle vide est fourni : js/fiches/_modele.js.
+
+Ne change pas les noms ni la position des dossiers css, js et images.

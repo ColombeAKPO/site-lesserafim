@@ -1,0 +1,179 @@
+/* =========================================================
+   LE SSERAFIM – entree.css  (page d'entrée)
+   ========================================================= */
+
+:root {
+  /* une couleur par membre : Sakura, Chaewon, Yunjin, Kazuha, Eunchae */
+  --sakura:  #ff8cc8;
+  --chaewon: #e6b9a3;
+  --yunjin:  #ff3b47;
+  --kazuha:  #7fd4ff;
+  --eunchae: #ffd23f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  overflow: hidden;
+  /* le dégradé des 5 membres : rose → brun → rouge → bleu → jaune */
+  background: linear-gradient(160deg,
+    #ff7ab8 0%,      /* rose (Sakura) */
+    #f08a9c 10%,     /* rose → brun : doux et chaud */
+    #d98a7c 19%,
+    #a9715a 28%,     /* brun (Chaewon) */
+    #b9543a 35%,     /* brun → rouge : plus saturé */
+    #cc3328 42%,
+    #d4142a 50%,     /* rouge (Yunjin) */
+    #d4142a 54%,     /* rouge → bleu : bande courte, très contrastée */
+    #2a8bea 62%,     /* bleu (Kazuha) */
+    #7cc8f7 74%,     /* bleu → jaune : mélange progressif et lumineux */
+    #fff1a6 87%,
+    #f5c518 100%);   /* jaune (Eunchae) */
+  background-attachment: fixed;
+  color: #fff;
+  font-family: 'Questrial', system-ui, sans-serif;
+  transition: opacity .8s ease;
+}
+body.sortie { opacity: 0; }
+
+/* Deux grandes taches de lumière qui respirent en arrière-plan
+   (un dégradé qui s'estompe, plus léger pour l'ordinateur qu'un effet de flou) */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: respire 9s ease-in-out infinite alternate;
+}
+body::before { top: -30vmax; left: -25vmax; background: radial-gradient(circle, rgba(255, 255, 255, .30) 0%, transparent 65%); }
+body::after  { bottom: -32vmax; right: -25vmax; background: radial-gradient(circle, rgba(255, 255, 255, .24) 0%, transparent 65%); animation-delay: -4s; }
+
+@keyframes respire {
+  from { transform: scale(1)   translate(0, 0); }
+  to   { transform: scale(1.2) translate(3vmax, 2vmax); }
+}
+
+#particules {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ---------- Petits textes en haut de page ---------- */
+.entete {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(.8rem, 2.5vh, 1.6rem) clamp(1rem, 3vw, 2.4rem);
+  font-family: 'Questrial', system-ui, sans-serif;
+  font-size: clamp(.58rem, 1.3vw, .85rem);
+  letter-spacing: .28em;
+  color: rgba(255, 255, 255, .78);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+  opacity: 0;
+  animation: monte 1.2s ease 2.6s forwards;
+}
+.entete span:last-child { text-align: right; }
+
+/* ---------- Le contenu au centre ---------- */
+.entree {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 3vh, 2rem);
+  text-align: center;
+  padding: 1rem;
+}
+
+.titre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: .35em;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 11vw, 8.5rem);
+  line-height: 1.05;
+  letter-spacing: .06em;
+}
+.mot { display: inline-flex; }
+
+/* Chaque lettre arrive en montant, l'une après l'autre (le script crée les .lettre) */
+.lettre {
+  display: inline-block;
+  color: #fff;                                   /* blanc : lisible sur tout le dégradé */
+  text-shadow: 0 0 .3em var(--c), 0 .04em .3em rgba(0, 0, 0, .35);   /* halo à la couleur du membre */
+  opacity: 0;
+  transform: translateY(.6em) scale(.8);
+  animation: apparait .9s cubic-bezier(.2, .9, .3, 1.2) forwards,
+             flotte 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * .12s + .3s), calc(var(--i) * .2s + 1.5s);
+}
+@keyframes apparait { to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes flotte   { 50% { transform: translateY(-.08em); } }
+
+.sous-titre {
+  font-size: clamp(.8rem, 2.4vw, 1.4rem);
+  letter-spacing: .5em;
+  padding-left: .5em;                    /* compense l'espace ajouté après la dernière lettre */
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .4);
+  opacity: 0;
+  animation: monte 1s ease 1.8s forwards;
+}
+
+/* ---------- Le bouton « Entrer » ---------- */
+.bouton {
+  position: relative;
+  margin-top: clamp(.5rem, 3vh, 2rem);
+  padding: .9em 2.8em;
+  border-radius: 999px;
+  font-family: 'Cinzel', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1rem, 2.6vw, 1.5rem);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: rgba(255, 255, 255, .18);
+  border: 2px solid rgba(255, 255, 255, .9);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .35);
+  box-shadow: 0 0 25px rgba(255, 255, 255, .35);
+  opacity: 0;
+  animation: monte 1s ease 2.3s forwards, pulse 2.6s ease-in-out 3.3s infinite;
+  transition: transform .25s, box-shadow .25s;
+}
+.bouton:hover,
+.bouton:focus-visible {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, .3);
+  box-shadow: 0 0 45px rgba(255, 255, 255, .7), 0 0 90px rgba(255, 255, 255, .4);
+  outline: none;
+}
+
+@keyframes monte { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 50% { box-shadow: 0 0 45px rgba(255, 255, 255, .65); } }
+
+/* Pour les personnes qui préfèrent moins d'animations */
+@media (max-width: 420px) {
+  .entete { letter-spacing: .14em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lettre, .sous-titre, .bouton, .entete { animation: none; opacity: 1; transform: none; }
+  body::before, body::after { animation: none; }
+}

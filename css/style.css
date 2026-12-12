@@ -1,0 +1,428 @@
+/* =========================================================
+   LE SSERAFIM – style.css
+   ========================================================= */
+
+:root {
+  --rose: #f78fc8;          /* couleur de Sakura */
+  --duree: 0.9s;            /* durée du glissement entre deux slides */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* Ces deux couleurs peuvent changer en douceur d'une slide à l'autre */
+@property --page-1 { syntax: '<color>'; inherits: true; initial-value: #ffc4e3; }
+@property --page-2 { syntax: '<color>'; inherits: true; initial-value: #ff7fc0; }
+
+html, body { height: 100%; }
+
+body {
+  /* au lieu des bandes noires : un dégradé doux à la couleur du membre */
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .35), transparent 65%),
+    linear-gradient(160deg, var(--page-1), var(--page-2)) fixed;
+  transition: --page-1 .9s ease, --page-2 .9s ease;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* ---------- La scène : un rectangle 16:9 qui s'adapte à l'écran ---------- */
+.diaporama {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;   /* permet d'utiliser l'unité cqw */
+  --u: 1cqw;                     /* 1 unité = 1 % de la largeur de la scène */
+  overflow: hidden;
+  background: #fff;
+}
+
+/* ---------- Les couleurs de chaque membre ---------- */
+.slide {                                 /* Sakura (valeurs par défaut) */
+  --couleur: #f78fc8;                    /* titres */
+  --fond-couleur: #ffb0dc;               /* couleur unie sous l'image de fond */
+  --degrade-1: #ff6fb5;                  /* début du dégradé du slogan */
+  --degrade-2: #ffd36e;                  /* fin du dégradé du slogan */
+  --taille-icone: 8;                     /* largeur des icônes, en unités */
+  --fond-mode: multiply;                 /* comment l'image de fond se mélange à la couleur */
+  --fond-opacite: 1;                     /* transparence de l'image de fond */
+  --page-1: #ffc4e3;                     /* couleurs autour autour de la slide (les bandes sur les côtés) */
+  --page-2: #ff7fc0;
+  --fond-position: center;               /* partie de l'image de fond qui reste visible */
+  --fond-zoom: 1;                        /* agrandissement de l'image de fond */
+  --membre-hauteur: 96%;                 /* hauteur du découpage dans la colonne */
+  --bouton-texte: #2b0a1d;               /* texte du bouton « Veux-tu en savoir davantage ? » */
+
+  /* couleurs de la transition « remplissage floral » (Sakura = rose) */
+  --teinte: #ff6fb5;                     /* couleur de l'écume colorée */
+  --ecume-halo: 255,190,225;             /* contour de l'écume blanche (R,V,B) */
+  --ecume-halo-teinte: 255,215,238;      /* contour de l'écume colorée */
+  --lueur: 255,140,200;                  /* halo des paillettes */
+  --contour: 255,120,190;                /* contour des paillettes */
+  --bulle: 255,150,205;                  /* contour des bulles */
+  --ombre: 176,40,120;                   /* ombre sous les éléments empilés */
+  --tas-haut: 255,240,248;               /* matière du tas, en haut */
+  --tas-bas: 255,184,222;                /* matière du tas, en bas */
+  --flash-1: #ffffff;                    /* l'éclair : centre... */
+  --flash-2: #ffe3f1;
+  --flash-3: #ff9fcf;
+  --flash-4: #ff6fb5;                    /* ...bord */
+  --saturation: 1.45;                    /* intensité de la variante colorée des icônes qui tombent */
+}
+#chaewon {
+  --page-1: #efd6bd;
+  --page-2: #c49a78;
+  --couleur: #cf9f8e;
+  --fond-couleur: #dcc0a1;
+  --degrade-1: #000000;
+  --degrade-2: #b8860b;
+  --taille-icone: 9;
+  --bouton-texte: #ffffff;
+  --saturation: 1.08;
+  --teinte: #d9a77a;
+  --ecume-halo: 238,205,170;
+  --ecume-halo-teinte: 246,226,204;
+  --lueur: 222,170,120;
+  --contour: 190,135,90;
+  --bulle: 205,160,120;
+  --ombre: 110,70,40;
+  --tas-haut: 253,246,238;
+  --tas-bas: 226,190,152;
+  --flash-1: #ffffff;
+  --flash-2: #fbeede;
+  --flash-3: #e6c3a0;
+  --flash-4: #c99a73;
+}
+#yunjin {
+  --page-1: #ffb3b8;
+  --page-2: #e24a56;
+  --couleur: #f0343a;
+  --fond-couleur: #6d0a10;
+  --degrade-1: #ff3d3d;
+  --degrade-2: #ff9a4d;
+  --taille-icone: 11;
+  --bouton-texte: #1c0508;
+  --saturation: 1.1;
+  --teinte: #ff5a4d;
+  --ecume-halo: 255,170,160;
+  --ecume-halo-teinte: 255,205,195;
+  --lueur: 255,120,90;
+  --contour: 240,70,60;
+  --bulle: 255,130,110;
+  --ombre: 130,10,25;
+  --tas-haut: 255,238,232;
+  --tas-bas: 255,150,140;
+  --flash-1: #ffffff;
+  --flash-2: #ffd9cf;
+  --flash-3: #ff7a66;
+  --flash-4: #e0283a;
+  --fond-mode: normal;                   /* les étoiles gardent leur forme... */
+  --fond-opacite: 0.5;                   /* ...mais deviennent rosées, comme sur ta slide */
+}
+#kazuha {
+  --page-1: #d3f0ff;
+  --page-2: #66b4ea;
+  --couleur: #6fcdf7;
+  --fond-couleur: #cfe4f3;
+  --degrade-1: #4fd6dc;
+  --degrade-2: #0b5cad;
+  --taille-icone: 11.5;
+  --fond-mode: normal;
+  --fond-opacite: 1;
+  --fond-position: center bottom;
+  --fond-zoom: 1.25;                    /* on zoome pour voir les cygnes de chaque côté */
+  --membre-hauteur: 86%;
+  --bouton-texte: #052a47;
+  --saturation: 1;
+  --teinte: #5fb8ea;
+  --ecume-halo: 170,220,250;
+  --ecume-halo-teinte: 205,236,255;
+  --lueur: 110,195,240;
+  --contour: 50,140,205;
+  --bulle: 120,200,240;
+  --ombre: 10,70,130;
+  --tas-haut: 232,246,255;
+  --tas-bas: 110,190,235;
+  --flash-1: #ffffff;
+  --flash-2: #d3f0ff;
+  --flash-3: #66b4ea;
+  --flash-4: #0b5cad;
+}
+#eunchae {
+  --page-1: #fff0a3;
+  --page-2: #ffcb3a;
+  --couleur: #f2b705;                   /* jaune doré : plus lisible sur fond blanc */
+  --fond-couleur: #fde98a;
+  --degrade-1: #f7c52b;
+  --degrade-2: #f5833a;
+  --taille-icone: 11;
+  --fond-mode: normal;
+  --fond-opacite: 1;
+  --membre-hauteur: 100%;
+  --bouton-texte: #3a2200;
+  --saturation: 1.05;
+  --teinte: #f7c52b;
+  --ecume-halo: 255,235,150;
+  --ecume-halo-teinte: 255,245,190;
+  --lueur: 255,200,60;
+  --contour: 240,160,30;
+  --bulle: 255,210,90;
+  --ombre: 150,90,0;
+  --tas-haut: 255,246,200;
+  --tas-bas: 255,200,70;
+  --flash-1: #ffffff;
+  --flash-2: #fff3b8;
+  --flash-3: #ffd24a;
+  --flash-4: #f5833a;
+}
+
+/* ---------- Une slide ---------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 48% 52%;       /* texte à gauche, photo à droite */
+  visibility: hidden;                   /* cachée tant qu'elle n'est pas affichée */
+  transition: transform var(--duree) cubic-bezier(.65, 0, .35, 1);
+}
+.slide.visible { visibility: visible; }   /* le script n'affiche que la slide demandée : plus de flash de Sakura */
+
+/* ---------- Colonne de gauche : le texte ---------- */
+.texte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 2);
+  padding: 0 calc(var(--u) * 5);          /* marge pour laisser la place aux flèches */
+  text-align: center;
+}
+
+.nom,
+.prenom {
+  font: 700 calc(var(--u) * 5.2) / 1 Arial, sans-serif;
+}
+.nom    { color: var(--couleur); }
+.prenom {
+  color: transparent;                                    /* lettres creuses */
+  -webkit-text-stroke: calc(var(--u) * 0.2) var(--couleur);
+  margin-top: calc(var(--u) * -1.2);
+}
+
+.description {
+  font: calc(var(--u) * 1.55) / 1.5 'Questrial', sans-serif;
+  color: #111;
+}
+
+.icones {
+  display: flex;
+  gap: calc(var(--u) * 1.5);
+}
+.icones img,
+.icones svg { width: calc(var(--u) * var(--taille-icone)); height: auto; }
+
+.slogan {
+  font: 800 calc(var(--u) * 2.9) / 1 'Open Sans', sans-serif;
+  background: linear-gradient(90deg, var(--degrade-1), var(--degrade-2));  /* dégradé dans les lettres */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Bouton « Veux-tu en savoir davantage ? » ---------- */
+.bouton-fiche {
+  display: inline-block;
+  padding: calc(var(--u) * 0.9) calc(var(--u) * 2.4);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--degrade-1), var(--degrade-2));
+  color: var(--bouton-texte);
+  font: 700 calc(var(--u) * 1.4) / 1.2 Arial, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 calc(var(--u) * 0.3) calc(var(--u) * 1.2) rgba(0, 0, 0, .2);
+  transition: transform .2s, box-shadow .2s;
+}
+#kazuha .bouton-fiche { background: linear-gradient(90deg, #4fd6dc, #3b9be0); }  /* dégradé plus clair : le texte reste lisible */
+.bouton-fiche:hover,
+.bouton-fiche:focus-visible {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 calc(var(--u) * 0.6) calc(var(--u) * 1.6) rgba(0, 0, 0, .28);
+}
+.bouton-fiche:focus-visible { outline: 3px solid var(--bouton-texte); outline-offset: 3px; }
+
+/* ---------- Colonne de droite : la photo ---------- */
+.photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--fond-couleur);      /* couleur unie, codée : plus besoin d'image */
+}
+.photo .fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--fond-position);
+  transform: scale(var(--fond-zoom));
+  transform-origin: center bottom;
+  mix-blend-mode: var(--fond-mode);     /* le motif se fond dans la couleur unie */
+  opacity: var(--fond-opacite);
+}
+.photo .membre {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: var(--membre-hauteur);
+}
+
+/* ---------- Le voile de transition (photo qui traverse l'écran) ---------- */
+.voile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: center / cover;           /* l'image est choisie par le script */
+  z-index: 5;
+  pointer-events: none;
+  visibility: hidden;
+}
+.voile.avant   { visibility: visible; animation: passe-avant   var(--duree) cubic-bezier(.65, 0, .35, 1); }
+.voile.arriere { visibility: visible; animation: passe-arriere var(--duree) cubic-bezier(.65, 0, .35, 1); }
+
+@keyframes passe-avant   { from { transform: translateX(250%);  } to { transform: translateX(-100%); } }
+@keyframes passe-arriere { from { transform: translateX(-100%); } to { transform: translateX(250%);  } }
+
+/* ---------- Navigation : flèches et points ---------- */
+.fleche {
+  position: fixed;
+  top: 50%;
+  z-index: 20;
+  width: 48px;
+  height: 48px;
+  margin-top: -24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .85);
+  color: var(--rose);
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  transition: transform .2s;
+}
+.fleche:hover { transform: scale(1.12); }
+.precedent { left: 14px; }
+.suivant   { right: 14px; }
+
+.points {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, .35);
+}
+.point {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .5);
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+.point.actif { background: #fff; transform: scale(1.3); }
+
+/* ---------- Les icônes qui flottent autour de la slide ---------- */
+.flottants {
+  position: fixed;
+  inset: 0;
+  z-index: 8;                    /* au-dessus de la slide, sous les flèches */
+  pointer-events: none;
+  overflow: hidden;
+}
+.groupe {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+.groupe.actif { opacity: 1; }
+.groupe > * {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--t) * 1vmin);
+  height: auto;
+  filter: drop-shadow(0 .6vmin 1vmin rgba(0, 0, 0, .18));
+  animation: flotter 5s ease-in-out infinite;
+  animation-delay: calc(var(--d) * -1s);
+}
+@keyframes flotter { 50% { transform: translateY(-2.2vmin) rotate(8deg); } }
+
+/* Bouton « retour à l'accueil », en haut à gauche */
+.retour {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, .85);
+  color: var(--rose);
+  font-size: 20px;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+  transition: transform .2s;
+}
+.retour:hover { transform: scale(1.12); }
+
+/* Une seule slide : pas besoin de navigation */
+.sans-navigation .fleche,
+.sans-navigation .points { display: none; }
+
+/* ---------- Téléphone en mode portrait : photo en haut, texte en bas ---------- */
+@media (max-aspect-ratio: 4 / 5) {
+  .diaporama { width: 100vw; height: 100svh; aspect-ratio: auto; --u: 2.2cqw; }
+  .slide { grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
+  .photo { order: -1; }
+  .texte { padding: 0 calc(var(--u) * 2.5) 56px; gap: calc(var(--u) * 1.5); }
+  .icones img,
+  .icones svg { width: calc(var(--u) * var(--taille-icone) * 0.72); }
+  .voile { width: 60%; }
+  .fleche { width: 40px; height: 40px; margin-top: -20px; }
+  .groupe > *:nth-child(n+7) { display: none; }       /* moins d'icônes sur petit écran */
+  .groupe > * { --t: 7; }
+}
+
+/* Respect des personnes qui préfèrent moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition-duration: 0.01s; }
+  .groupe > * { animation: none; }
+  .voile.avant, .voile.arriere { animation: none; }
+}
+
+/* ---------- Transition « remplissage floral » vers la fiche ---------- */
+.sillage {                      /* écume, paillettes et fleurs (dessinées par le script) */
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  pointer-events: none;
+}
+.eclair-fiche {                 /* l'éclair rose : mêmes couleurs que l'arrivée sur la fiche */
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 50%, var(--flash-1, #ffffff) 0%, var(--flash-2, #ffe3f1) 22%, var(--flash-3, #ff9fcf) 58%, var(--flash-4, #ff6fb5) 100%);
+}

@@ -1,0 +1,201 @@
+/* =========================================================
+   LE SSERAFIM – accueil.css  (page « Choisis un membre »)
+   ========================================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { height: 100%; overflow: hidden; background: #111; }
+body { font-family: 'Questrial', system-ui, sans-serif; }
+
+.invisible { position: absolute; left: -9999px; }   /* titre pour les lecteurs d'écran seulement */
+
+/* ---------- Petits textes en haut ---------- */
+.logo, .conseil {
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  padding: clamp(.8rem, 2.5vh, 1.6rem) clamp(1rem, 3vw, 2.4rem);
+  font-size: clamp(.58rem, 1.3vw, .85rem);
+  letter-spacing: .28em;
+  color: rgba(0, 0, 0, .45);
+  text-decoration: none;
+}
+.logo   { left: 0; }
+.logo:hover { color: rgba(0, 0, 0, .8); }
+.conseil { right: 0; }
+
+/* ---------- Les 5 scènes ---------- */
+.scenes { position: fixed; inset: 0; }
+
+.scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease, visibility .7s;
+  --haut-vedette: 64vh;
+}
+.scene.actif { opacity: 1; visibility: visible; }
+
+/* Les couleurs de chaque membre */
+#sakura  { --c: #ee6fb3; --bg1: #ffe6f3; --bg2: #ffb4dc; }
+#chaewon { --c: #b9806d; --bg1: #f8ece0; --bg2: #dcc0a1; }
+#yunjin  { --c: #d8202a; --bg1: #ffe0e0; --bg2: #ff8f97; }
+#kazuha  { --c: #1f9bd8; --bg1: #e8f6ff; --bg2: #a9d8f5; }
+#eunchae { --c: #e0a000; --bg1: #fff8d6; --bg2: #ffe27a; }
+
+.fond {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, var(--bg1), var(--bg2));
+}
+
+/* Le grand prénom en creux, derrière la photo */
+.geant {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font: 800 clamp(4rem, 17vw, 18rem) / 1 'Open Sans', Arial, sans-serif;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, .7);
+  user-select: none;
+}
+
+/* ---------- Le nom, en haut ---------- */
+.titre-bloc {
+  position: absolute;
+  top: clamp(2.6rem, 8vh, 4.5rem);
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+.nom, .prenom {
+  font: 700 clamp(2rem, 9vh, 5.5rem) / 1 Arial, sans-serif;
+}
+.nom    { color: var(--c); }
+.prenom {
+  color: transparent;
+  -webkit-text-stroke: clamp(1.5px, .25vh, 3px) var(--c);
+  margin-top: -.08em;
+}
+.decouvrir {
+  display: inline-block;
+  margin-top: clamp(.6rem, 1.8vh, 1.2rem);
+  padding: .55em 1.5em;
+  border-radius: 999px;
+  border: 2px solid var(--c);
+  color: var(--c);
+  background: rgba(255, 255, 255, .55);
+  font-size: clamp(.75rem, 1.6vw, 1rem);
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: background .25s, color .25s, transform .25s;
+}
+.decouvrir:hover, .decouvrir:focus-visible { background: var(--c); color: #fff; transform: scale(1.06); outline: none; }
+
+/* ---------- La grande photo du membre à l'honneur ---------- */
+.vedette {
+  position: absolute;
+  bottom: 0;
+  /* au-dessus de sa vignette dans la rangée, sans jamais sortir de l'écran */
+  left: clamp(calc(var(--haut-vedette) / 2), calc(var(--col) * 20% + 10%), calc(100% - var(--haut-vedette) / 2));
+  transform: translateX(-50%);
+  height: var(--haut-vedette);
+  aspect-ratio: 1;
+  display: block;
+  cursor: pointer;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 .8vh 2vh rgba(0, 0, 0, .18));
+}
+
+/* Les petits décors qui flottent autour */
+.deco {
+  position: absolute;
+  height: auto;
+  animation: flotte 4s ease-in-out infinite;
+}
+.d1 { left: -2%;  top: 16%; width: 18%; animation-delay: -.5s; }
+.d2 { right: -8%; top: 8%;  width: 16%; animation-delay: -1.6s; }
+.d3 { left: 2%;   top: 56%; width: 12%; animation-delay: -2.4s; }
+.d4 { right: -6%; top: 50%; width: 18%; animation-delay: -3.1s; }
+.d5 { left: 70%;  top: 28%; width: 10%; animation-delay: -1s; }
+
+@keyframes flotte { 50% { transform: translateY(-3vh) rotate(6deg); } }
+
+/* Animation d'arrivée du membre choisi */
+.scene.actif .vedette    { animation: arrive .8s cubic-bezier(.2, .9, .3, 1.1) both; }
+.scene.actif .titre-bloc { animation: descend .7s ease both; }
+.scene.actif .geant      { animation: apparait 1s ease both; }
+
+@keyframes arrive    { from { opacity: 0; transform: translateX(-50%) translateY(8vh) scale(.92); } }
+@keyframes descend   { from { opacity: 0; transform: translateY(-3vh); } }
+@keyframes apparait  { from { opacity: 0; letter-spacing: .12em; } }
+
+/* ---------- La rangée des 5 vignettes, en bas ---------- */
+.rangee {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 25vh;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));   /* 5 colonnes égales, même si une image est large */
+  grid-template-rows: minmax(0, 1fr);                 /* une seule ligne, de la hauteur de la rangée */
+  pointer-events: none;
+}
+.rangee::before {                              /* léger voile blanc derrière la rangée */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 255, 255, .55), transparent);
+}
+.mini {
+  position: relative;
+  pointer-events: auto;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;                              /* rien n'est coupé quand la vignette grandit */
+}
+.mini img {
+  height: 100%;
+  width: auto;
+  max-width: none;                                /* le découpage complet, même s'il dépasse un peu */
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+  pointer-events: none;                           /* c'est le bouton (la colonne) qui reçoit le clic */
+  filter: grayscale(1) contrast(1.05) brightness(1.05);
+  transition: filter .35s, transform .35s;
+}
+.mini:hover img, .mini:focus-visible img { filter: grayscale(0); transform: scale(1.06); }
+.mini:focus-visible { outline: none; }
+.mini.actif { visibility: hidden; }            /* la grande photo prend sa place */
+
+/* ---------- Téléphone en portrait ---------- */
+@media (max-aspect-ratio: 4 / 5) {
+  .scene { --haut-vedette: 50vh; }
+  .rangee { height: 17vh; }
+  .geant { top: 42%; font-size: 19vw; }
+  .conseil { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deco, .scene.actif .vedette, .scene.actif .titre-bloc, .scene.actif .geant { animation: none; }
+}

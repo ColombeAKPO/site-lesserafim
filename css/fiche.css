@@ -1,0 +1,498 @@
+/* =========================================================
+   LE SSERAFIM – fiche.css
+   Style des fiches individuelles (ici : Sakura)
+   Pour un autre membre, on ne change que les couleurs ci-dessous.
+   ========================================================= */
+
+:root {
+  --couleur: #f78fc8;          /* titres */
+  --couleur-fonce: #c2428a;    /* texte d'accent lisible sur fond clair */
+  --fond-couleur: #ffb0dc;
+  --degrade-1: #ff6fb5;
+  --degrade-2: #ffd36e;
+  --page-1: #ffe3f1;
+  --page-2: #ffc4e3;
+  --texte: #1c1c1f;
+  --carte-fond: #fff4fa;       /* fond des cartes et pastilles */
+  --carte-bord: #ffd3ea;
+  --texte-doux: #6b4a5c;       /* sous-titres */
+  --galerie-fond: url(../images/sakura/cerisiers.jpg);   /* motif discret derrière la galerie */
+  --galerie-opacite: .28;
+  --ombre-polaroid: rgba(194, 66, 138, .28);
+  --flash-1: #ffffff;          /* éclair d'arrivée : mêmes couleurs que celui de la slide */
+  --flash-2: #ffe3f1;
+  --flash-3: #ff9fcf;
+  --flash-4: #ff6fb5;
+  --fond-mode: multiply;       /* mélange de l'image de fond de l'en-tête avec la couleur */
+}
+
+/* ---------- Chaewon : tons beige et caramel (même palette que sa slide) ---------- */
+body.fiche#chaewon {
+  --couleur: #cf9f8e;
+  --couleur-fonce: #8a5a44;
+  --fond-couleur: #dcc0a1;
+  --degrade-1: #000000;
+  --degrade-2: #b8860b;
+  --page-1: #fbf0e4;
+  --page-2: #ecd3b8;
+  --carte-fond: #fbf3ea;
+  --carte-bord: #ecd5bd;
+  --texte-doux: #6b5444;
+  --galerie-fond: url(../images/chaewon/fond.jpg);
+  --galerie-opacite: .16;
+  --ombre-polaroid: rgba(120, 80, 50, .30);
+  --flash-1: #ffffff;
+  --flash-2: #fbeede;
+  --flash-3: #e6c3a0;
+  --flash-4: #c99a73;
+}
+
+/* ---------- Yunjin : rouge et orange (même palette que sa slide) ---------- */
+body.fiche#yunjin {
+  --couleur: #f0343a;
+  --couleur-fonce: #a3121c;
+  --fond-couleur: #6d0a10;
+  --degrade-1: #ff3d3d;
+  --degrade-2: #ff9a4d;
+  --page-1: #fff1ef;
+  --page-2: #ffc9c4;
+  --carte-fond: #fff4f2;
+  --carte-bord: #ffcbc5;
+  --texte-doux: #6e3a3d;
+  --galerie-fond: none;
+  --galerie-opacite: 0;
+  --ombre-polaroid: rgba(200, 30, 40, .30);
+  --fond-mode: normal;
+  --flash-1: #ffffff;
+  --flash-2: #ffd9cf;
+  --flash-3: #ff7a66;
+  --flash-4: #e0283a;
+}
+
+/* ---------- Kazuha : bleu ciel et turquoise (même palette que sa slide) ---------- */
+body.fiche#kazuha {
+  --couleur: #3f9fd8;
+  --couleur-fonce: #0b5cad;
+  --fond-couleur: #cfe4f3;
+  --degrade-1: #4fd6dc;
+  --degrade-2: #0b5cad;
+  --page-1: #eef8ff;
+  --page-2: #bfe3f8;
+  --carte-fond: #f2faff;
+  --carte-bord: #bfe0f3;
+  --texte-doux: #2f5a78;
+  --galerie-fond: none;
+  --galerie-opacite: 0;
+  --ombre-polaroid: rgba(20, 100, 170, .28);
+  --fond-mode: normal;
+  --flash-1: #ffffff;
+  --flash-2: #d3f0ff;
+  --flash-3: #66b4ea;
+  --flash-4: #0b5cad;
+}
+
+/* ---------- Eunchae : jaune soleil et orange (même palette que sa slide) ---------- */
+body.fiche#eunchae {
+  --couleur: #e0a100;
+  --couleur-fonce: #8a5a00;
+  --fond-couleur: #fde98a;
+  --degrade-1: #f7c52b;
+  --degrade-2: #f5833a;
+  --page-1: #fffbe3;
+  --page-2: #ffe8a0;
+  --carte-fond: #fffbea;
+  --carte-bord: #f7dd8c;
+  --texte-doux: #6b4a12;
+  --galerie-fond: none;
+  --galerie-opacite: 0;
+  --ombre-polaroid: rgba(190, 120, 10, .30);
+  --fond-mode: normal;
+  --flash-1: #ffffff;
+  --flash-2: #fff3b8;
+  --flash-3: #ffd24a;
+  --flash-4: #f5833a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body.fiche {
+  font: 17px / 1.6 'Questrial', sans-serif;
+  color: var(--texte);
+  background: linear-gradient(170deg, var(--page-1), var(--page-2)) fixed;
+  min-height: 100vh;
+}
+
+/* ---------- Bouton retour ---------- */
+.retour {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 20;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, .9);
+  color: var(--couleur-fonce);
+  font-size: 18px;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .22);
+  transition: transform .2s;
+}
+.retour:hover { transform: scale(1.12); }
+
+/* ---------- En-tête ---------- */
+.entete {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 78vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+.entete-texte {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 72px 40px 48px 56px;
+}
+.etiquette {
+  font-size: 14px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--couleur-fonce);
+}
+.nom, .prenom {
+  font: 700 clamp(44px, 7vw, 92px) / 1 Arial, sans-serif;
+}
+.nom { color: var(--couleur); }
+.prenom {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--couleur);
+  margin-top: -6px;
+}
+.intro { font-size: 19px; max-width: 30em; }
+.slogan {
+  font: 800 28px / 1 'Open Sans', sans-serif;
+  background: linear-gradient(90deg, var(--degrade-1), var(--degrade-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-top: 6px;
+}
+
+.entete-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--fond-couleur);
+  border-radius: 0 0 0 160px;
+}
+.entete-photo .fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: var(--fond-mode);
+}
+.entete-photo .membre {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 96%;
+}
+
+/* ---------- Contenu ---------- */
+.contenu {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.bloc {
+  background: rgba(255, 255, 255, .92);
+  border-radius: 28px;
+  padding: 36px 40px 40px;
+  box-shadow: 0 8px 30px rgba(194, 66, 138, .14);
+}
+.bloc h3 {
+  font: 700 34px / 1.1 Arial, sans-serif;
+  color: var(--couleur);
+  margin-bottom: 20px;
+}
+.bloc h3::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 5px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--degrade-1), var(--degrade-2));
+}
+.bloc h4 {
+  font: 700 17px / 1.3 Arial, sans-serif;
+  color: var(--couleur-fonce);
+  margin-bottom: 6px;
+}
+.chapeau { font-size: 18px; margin-bottom: 24px; max-width: 46em; }
+
+/* ---------- Identité ---------- */
+.identite {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.identite > div {
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--carte-fond);
+  border: 1px solid var(--carte-bord);
+}
+.identite .large { grid-column: 1 / -1; }
+.identite dt {
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--couleur-fonce);
+}
+.identite dd { margin-top: 2px; }
+
+/* ---------- Frise du parcours ---------- */
+.frise {
+  list-style: none;
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 32px;
+}
+.frise::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--degrade-1), var(--degrade-2));
+}
+.frise li { position: relative; padding: 0 0 20px; }
+.frise li::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  top: 5px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--couleur);
+}
+.frise li.point-fort::before { background: var(--couleur); }
+.frise time {
+  display: block;
+  font: 700 15px / 1.4 Arial, sans-serif;
+  color: var(--couleur-fonce);
+}
+
+.classements {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.classements li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 74px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  background: var(--carte-fond);
+  border: 1px solid var(--carte-bord);
+  font: 700 24px / 1.1 Arial, sans-serif;
+  color: var(--couleur-fonce);
+}
+.classements li b { font: 400 13px / 1.4 'Questrial', sans-serif; color: var(--texte); }
+.classements li:last-child { background: var(--couleur); color: #fff; border-color: var(--couleur); }
+.classements li:last-child b { color: #fff; }
+
+/* ---------- Cartes ---------- */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.carte {
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--carte-fond);
+  border: 1px solid var(--carte-bord);
+}
+.carte.large { grid-column: 1 / -1; }
+
+/* ---------- Pied de page ---------- */
+.pied { text-align: center; padding-top: 8px; }
+.retour-slide {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--couleur-fonce);
+  font: 700 16px Arial, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .15);
+  transition: transform .2s;
+}
+.retour-slide:hover { transform: translateY(-2px); }
+
+/* ---------- Petits écrans ---------- */
+@media (max-width: 760px) {
+  .entete { grid-template-columns: 1fr; min-height: 0; }
+  .entete-photo { order: -1; height: 52vh; border-radius: 0 0 80px 0; }
+  .entete-texte { padding: 28px 24px 24px; }
+  .bloc { padding: 26px 20px 28px; border-radius: 22px; }
+  .contenu { padding: 16px 14px 48px; }
+  .identite, .cartes { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* =========================================================
+   Galerie : deux rangées de photos flottantes (pro / cosy)
+   ========================================================= */
+.galerie { position: relative; overflow: hidden; }
+.galerie::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--galerie-fond) center / cover;
+  opacity: var(--galerie-opacite);
+  pointer-events: none;
+}
+.galerie > * { position: relative; }
+
+.rangee-bloc + .rangee-bloc { margin-top: 10px; }
+.rangee-entete {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+.rangee-entete h4 { font-size: 20px; margin-bottom: 0; }
+.rangee-entete p { font-size: 15px; color: var(--texte-doux); }
+.fleches { display: flex; gap: 8px; flex: none; }
+.fleches button {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--couleur-fonce);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(194, 66, 138, .3);
+  transition: transform .2s;
+}
+.fleches button:hover { transform: scale(1.1); }
+
+.rangee {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  overflow-x: auto;
+  padding: 30px 22px 40px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--couleur) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.rangee:focus-visible { outline: 3px solid var(--couleur); outline-offset: -3px; border-radius: 16px; }
+
+.polaroid {
+  flex: 0 0 auto;
+  width: 210px;
+  scroll-snap-align: center;
+  background: #fff;
+  padding: 9px 9px 26px;
+  border-radius: 6px;
+  box-shadow: 0 10px 24px var(--ombre-polaroid);
+  rotate: var(--r);                                   /* inclinaison de départ */
+  animation: flotte var(--t) ease-in-out infinite;    /* flotte et se balance */
+  animation-delay: var(--d);
+  transition: scale .3s, box-shadow .3s;
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: var(--pos, center);
+  border-radius: 3px;
+}
+.polaroid { position: relative; }
+.polaroid figcaption {
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: .04em;
+  color: #6b7a86;
+}
+.polaroid.large { width: 400px; }
+.polaroid.large img { aspect-ratio: 733 / 316; }
+.polaroid:nth-child(even) { margin-top: 22px; }
+.polaroid:hover {
+  scale: 1.08;
+  animation-play-state: paused;
+  z-index: 3;
+  box-shadow: 0 16px 34px rgba(194, 66, 138, .4);
+}
+@keyframes flotte {
+  50% { translate: 0 -14px; rotate: calc(var(--r) * -0.6); }
+}
+
+@media (max-width: 760px) {
+  .rangee { gap: 20px; padding: 26px 14px 34px; }
+  .polaroid { width: 160px; }
+  .polaroid.large { width: 290px; }
+  .fleches { display: none; }       /* sur téléphone, on fait glisser avec le doigt */
+}
+@media (prefers-reduced-motion: reduce) {
+  .polaroid { animation: none; }
+}
+
+/* =========================================================
+   Arrivée sur la fiche : l'éclair rose s'efface
+   (mêmes couleurs que la traînée de la slide de Sakura)
+   ========================================================= */
+body.fiche::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, var(--flash-1) 0%, var(--flash-2) 22%, var(--flash-3) 58%, var(--flash-4) 100%);   /* identique à l'éclair de la slide */
+  animation: revelation 1.1s ease .15s both;
+}
+@keyframes revelation { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { body.fiche::before { display: none; } }
+
+/* Mention discrète pour les informations à confirmer */
+.verif {
+  font-size: .72em;
+  font-weight: 700;
+  color: #b45309;
+  white-space: nowrap;
+}
